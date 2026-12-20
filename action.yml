@@ -1,0 +1,23 @@
+name: DevDoctor documentation drift
+description: Check Markdown links, CLI flags, examples, package pins and imports
+author: Sajurjya Bora
+branding:
+  icon: book-open
+  color: green
+inputs:
+  path:
+    description: Directory inside the checkout to scan
+    default: "."
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Install locked DevDoctor runtime dependencies
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+    - name: Check documentation
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+      run: node "$GITHUB_ACTION_PATH/scripts/action.js"

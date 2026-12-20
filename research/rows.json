@@ -1,0 +1,774 @@
+[
+  {
+    "repo": "motdotla/dotenv",
+    "file": "README.md",
+    "links": 1,
+    "hits": [
+      {
+        "line": 74,
+        "anchor": "#how-do-i-use-dotenv-with-import"
+      }
+    ]
+  },
+  {
+    "repo": "sindresorhus/ky",
+    "file": "readme.md",
+    "links": 25,
+    "hits": []
+  },
+  {
+    "repo": "sindresorhus/got",
+    "file": "readme.md",
+    "links": 1,
+    "hits": []
+  },
+  {
+    "repo": "sindresorhus/execa",
+    "file": "readme.md",
+    "links": 21,
+    "hits": []
+  },
+  {
+    "repo": "sindresorhus/ora",
+    "file": "readme.md",
+    "links": 3,
+    "hits": []
+  },
+  {
+    "repo": "sindresorhus/p-limit",
+    "file": "readme.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "sindresorhus/del",
+    "file": "readme.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "chalk/chalk",
+    "file": "readme.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "chalk/ansi-styles",
+    "file": "readme.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "chalk/supports-color",
+    "file": "readme.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "expressjs/express",
+    "file": "Readme.md",
+    "links": 15,
+    "hits": []
+  },
+  {
+    "repo": "expressjs/cors",
+    "file": "README.md",
+    "links": 14,
+    "hits": []
+  },
+  {
+    "repo": "expressjs/body-parser",
+    "file": "README.md",
+    "links": 5,
+    "hits": []
+  },
+  {
+    "repo": "expressjs/morgan",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "expressjs/session",
+    "file": "README.md",
+    "links": 6,
+    "hits": []
+  },
+  {
+    "repo": "fastify/fastify",
+    "file": "README.md",
+    "links": 12,
+    "hits": []
+  },
+  {
+    "repo": "koajs/koa",
+    "file": "Readme.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "hapijs/hapi",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "nestjs/nest",
+    "file": "Readme.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "honojs/hono",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "axios/axios",
+    "file": "README.md",
+    "links": 51,
+    "hits": []
+  },
+  {
+    "repo": "node-fetch/node-fetch",
+    "file": "README.md",
+    "links": 60,
+    "hits": [
+      {
+        "line": 67,
+        "anchor": "#formdata"
+      }
+    ]
+  },
+  {
+    "repo": "nodejs/undici",
+    "file": "README.md",
+    "links": 5,
+    "hits": []
+  },
+  {
+    "repo": "cheeriojs/cheerio",
+    "file": "Readme.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "jsdom/jsdom",
+    "file": "README.md",
+    "links": 9,
+    "hits": []
+  },
+  {
+    "repo": "lodash/lodash",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "ramda/ramda",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "date-fns/date-fns",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "moment/moment",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "iamkun/dayjs",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "facebook/react",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "vuejs/core",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "angular/angular",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "preactjs/preact",
+    "file": "README.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "solidjs/solid",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "remix-run/react-router",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "reduxjs/redux",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "pmndrs/zustand",
+    "file": "README.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "mobxjs/mobx",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "vitejs/vite",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "webpack/webpack",
+    "file": "README.md",
+    "links": 40,
+    "hits": []
+  },
+  {
+    "repo": "rollup/rollup",
+    "file": "README.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "evanw/esbuild",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "parcel-bundler/parcel",
+    "file": "README.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "babel/babel",
+    "file": "README.md",
+    "links": 2,
+    "hits": [
+      {
+        "line": 26,
+        "anchor": "#backers"
+      }
+    ]
+  },
+  {
+    "repo": "swc-project/swc",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "microsoft/TypeScript",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "eslint/eslint",
+    "file": "README.md",
+    "links": 14,
+    "hits": []
+  },
+  {
+    "repo": "prettier/prettier",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "jestjs/jest",
+    "file": "README.md",
+    "links": 21,
+    "hits": []
+  },
+  {
+    "repo": "vitest-dev/vitest",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "mochajs/mocha",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "chaijs/chai",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "sinonjs/sinon",
+    "file": "README.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "testing-library/react-testing-library",
+    "file": "README.md",
+    "links": 57,
+    "hits": [
+      {
+        "line": 455,
+        "anchor": "#infra-kentcdodds"
+      },
+      {
+        "line": 461,
+        "anchor": "#platform-wKovacs64"
+      },
+      {
+        "line": 467,
+        "anchor": "#ideas-sompylasar"
+      },
+      {
+        "line": 469,
+        "anchor": "#question-gnapse"
+      },
+      {
+        "line": 473,
+        "anchor": "#blog-mbaranovski"
+      },
+      {
+        "line": 473,
+        "anchor": "#tutorial-mbaranovski"
+      },
+      {
+        "line": 478,
+        "anchor": "#question-alexkrolick"
+      },
+      {
+        "line": 478,
+        "anchor": "#example-alexkrolick"
+      },
+      {
+        "line": 478,
+        "anchor": "#ideas-alexkrolick"
+      },
+      {
+        "line": 484,
+        "anchor": "#blog-iwilsonq"
+      },
+      {
+        "line": 484,
+        "anchor": "#tutorial-iwilsonq"
+      },
+      {
+        "line": 486,
+        "anchor": "#ideas-Gpx"
+      },
+      {
+        "line": 488,
+        "anchor": "#example-SavePointSam"
+      },
+      {
+        "line": 488,
+        "anchor": "#ideas-SavePointSam"
+      },
+      {
+        "line": 503,
+        "anchor": "#example-duncanleung"
+      },
+      {
+        "line": 510,
+        "anchor": "#blog-YazanAabeed"
+      },
+      {
+        "line": 512,
+        "anchor": "#tutorial-divyanshu013"
+      },
+      {
+        "line": 512,
+        "anchor": "#video-divyanshu013"
+      },
+      {
+        "line": 513,
+        "anchor": "#tutorial-metagrover"
+      },
+      {
+        "line": 513,
+        "anchor": "#video-metagrover"
+      },
+      {
+        "line": 522,
+        "anchor": "#ideas-jlongster"
+      },
+      {
+        "line": 522,
+        "anchor": "#platform-jlongster"
+      },
+      {
+        "line": 523,
+        "anchor": "#example-hhagely"
+      },
+      {
+        "line": 524,
+        "anchor": "#example-themostcolm"
+      },
+      {
+        "line": 529,
+        "anchor": "#ideas-weyert"
+      },
+      {
+        "line": 529,
+        "anchor": "#design-weyert"
+      },
+      {
+        "line": 532,
+        "anchor": "#example-RoystonS"
+      },
+      {
+        "line": 536,
+        "anchor": "#ideas-donavon"
+      },
+      {
+        "line": 538,
+        "anchor": "#maintenance-marcobiedermann"
+      },
+      {
+        "line": 540,
+        "anchor": "#example-Andrewmat"
+      },
+      {
+        "line": 541,
+        "anchor": "#ideas-FredyC"
+      },
+      {
+        "line": 547,
+        "anchor": "#example-viniciusavieira"
+      },
+      {
+        "line": 556,
+        "anchor": "#platform-pascalduez"
+      },
+      {
+        "line": 563,
+        "anchor": "#infra-ChristianMurphy"
+      },
+      {
+        "line": 568,
+        "anchor": "#question-nickmccurdy"
+      },
+      {
+        "line": 568,
+        "anchor": "#infra-nickmccurdy"
+      },
+      {
+        "line": 591,
+        "anchor": "#ideas-hottmanmichael"
+      },
+      {
+        "line": 605,
+        "anchor": "#maintenance-radar"
+      },
+      {
+        "line": 614,
+        "anchor": "#ideas-ljharb"
+      }
+    ]
+  },
+  {
+    "repo": "microsoft/playwright",
+    "file": "README.md",
+    "links": 5,
+    "hits": []
+  },
+  {
+    "repo": "puppeteer/puppeteer",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "cypress-io/cypress",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "avajs/ava",
+    "file": "readme.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "npm/cli",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "pnpm/pnpm",
+    "file": "README.md",
+    "links": 1,
+    "hits": []
+  },
+  {
+    "repo": "yarnpkg/berry",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "nodejs/node",
+    "file": "README.md",
+    "links": 18,
+    "hits": []
+  },
+  {
+    "repo": "denoland/deno",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "oven-sh/bun",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "vercel/next.js",
+    "file": "readme.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "nuxt/nuxt",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "withastro/astro",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "gatsbyjs/gatsby",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "twbs/bootstrap",
+    "file": "README.md",
+    "links": 13,
+    "hits": []
+  },
+  {
+    "repo": "mui/material-ui",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "styled-components/styled-components",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "emotion-js/emotion",
+    "file": "README.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "postcss/postcss",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "sass/sass",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "chartjs/Chart.js",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "d3/d3",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "tj/commander.js",
+    "file": "Readme.md",
+    "links": 45,
+    "hits": []
+  },
+  {
+    "repo": "yargs/yargs",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "SBoudrias/Inquirer.js",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "shelljs/shelljs",
+    "file": "README.md",
+    "links": 27,
+    "hits": []
+  },
+  {
+    "repo": "remy/nodemon",
+    "file": "README.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "typicode/husky",
+    "file": ".github/README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "lint-staged/lint-staged",
+    "file": "README.md",
+    "links": 21,
+    "hits": []
+  },
+  {
+    "repo": "conventional-changelog/commitlint",
+    "file": "README.md",
+    "links": 19,
+    "hits": []
+  },
+  {
+    "repo": "semantic-release/semantic-release",
+    "file": "README.md",
+    "links": 2,
+    "hits": []
+  },
+  {
+    "repo": "changesets/changesets",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "colinhacks/zod",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "jquense/yup",
+    "file": "README.md",
+    "links": 118,
+    "hits": []
+  },
+  {
+    "repo": "ajv-validator/ajv",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "uuidjs/uuid",
+    "file": "README.md",
+    "links": 20,
+    "hits": []
+  },
+  {
+    "repo": "ai/nanoid",
+    "file": "README.md",
+    "links": 22,
+    "hits": []
+  },
+  {
+    "repo": "redis/node-redis",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "Automattic/mongoose",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "prisma/prisma",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "typeorm/typeorm",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  },
+  {
+    "repo": "sequelize/sequelize",
+    "file": "README.md",
+    "links": 0,
+    "hits": []
+  }
+]

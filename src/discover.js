@@ -32,6 +32,7 @@ export function discoverDocs(root) {
     const files = [];
     const dirs = [];
     for (const entry of entries) {
+      if (entry.isSymbolicLink()) continue;
       if (entry.name.startsWith('.') && entry.name !== '.github') continue;
       if (entry.isDirectory()) {
         if (!IGNORED_DIRS.has(entry.name)) dirs.push(entry.name);
@@ -71,6 +72,7 @@ export function discoverSources(root) {
       return;
     }
     for (const entry of entries) {
+      if (entry.isSymbolicLink()) continue;
       if (entry.name.startsWith('.')) continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) {

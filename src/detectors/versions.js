@@ -40,6 +40,7 @@ export function detectStaleVersions({ docs, ctx }) {
         findings.push({
           detector: 'versions',
           severity: 'stale',
+          hint: `If this example targets the current release, replace ${mentioned} with ${self.version}.`,
           file: doc.file,
           line: i + 1,
           message: `${what} says ${mentioned}, but ${manifestName(ctx)} says ${self.version}`,

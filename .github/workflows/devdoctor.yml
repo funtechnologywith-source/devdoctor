@@ -1,18 +1,21 @@
 name: docs
-
 on:
   push:
     branches: [main]
   pull_request:
-
+permissions:
+  contents: read
 jobs:
   check-docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm ci
-      # dogfood: devdoctor checks its own docs
-      - run: node bin/devdoctor.js check-docs .
+          node-version: 22
+      - uses: ./
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build

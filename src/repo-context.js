@@ -17,7 +17,7 @@ export function loadRepoContext(root) {
   };
 
   const pkgPath = path.join(root, 'package.json');
-  if (fs.existsSync(pkgPath)) {
+  if (isFile(pkgPath)) {
     try {
       const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
       ctx.packageJson = pkg;
@@ -33,7 +33,7 @@ export function loadRepoContext(root) {
   }
 
   const reqPath = path.join(root, 'requirements.txt');
-  if (fs.existsSync(reqPath)) {
+  if (isFile(reqPath)) {
     try {
       for (const line of fs.readFileSync(reqPath, 'utf8').split('\n')) {
         const m = line.trim().match(/^([A-Za-z0-9._-]+)\s*(?:\[[^\]]*\])?\s*([=<>!~]=?\s*[\w.*+-]+)?/);
@@ -45,7 +45,7 @@ export function loadRepoContext(root) {
   }
 
   const pyprojectPath = path.join(root, 'pyproject.toml');
-  if (fs.existsSync(pyprojectPath)) {
+  if (isFile(pyprojectPath)) {
     try {
       const toml = fs.readFileSync(pyprojectPath, 'utf8');
       const nameM = toml.match(/^\s*name\s*=\s*["']([^"']+)["']/m);
@@ -55,7 +55,7 @@ export function loadRepoContext(root) {
   }
 
   const cargoPath = path.join(root, 'Cargo.toml');
-  if (fs.existsSync(cargoPath)) {
+  if (isFile(cargoPath)) {
     try {
       const toml = fs.readFileSync(cargoPath, 'utf8');
       const pkgSection = toml.split(/^\[/m).find((s) => s.startsWith('package]'));
@@ -74,4 +74,8 @@ export function loadRepoContext(root) {
   }
 
   return ctx;
+}
+
+function isFile(file) {
+  return fs.lstatSync(file, {throwIfNoEntry: false})?.isFile();
 }

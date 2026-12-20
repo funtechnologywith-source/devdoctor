@@ -1,0 +1,6 @@
+- id: devdoctor
+  name: DevDoctor documentation drift
+  entry: devdoctor check-docs .
+  language: node
+  pass_filenames: false
+  always_run: true

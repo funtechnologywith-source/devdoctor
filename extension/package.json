@@ -1,0 +1,27 @@
+{
+  "name": "devdoctor-readme",
+  "displayName": "DevDoctor README Checker",
+  "version": "0.1.0",
+  "publisher": "sajurjyabora",
+  "description": "Review Markdown heading links and JavaScript or TypeScript examples as you edit.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/funtechnologywith-source/devdoctor.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/main.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  }
+}
