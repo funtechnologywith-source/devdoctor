@@ -5,3 +5,12 @@ node_modules/
 
 # Local Netlify folder
 .netlify
+
+research/.snapshots/
+site/assets/
+*.vsix
+extension/dist/
+
+site/guides/
+site/study/
+site/sitemap.xml

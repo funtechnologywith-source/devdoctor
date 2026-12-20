@@ -1,0 +1,131 @@
+#scan {
+  display: flex;
+  max-width: 700px;
+  margin-top: 26px;
+  background: #090f0c;
+  border: 1px solid #789589;
+  padding: 6px;
+}
+#scan:focus-within {
+  outline: 2px solid #94ffca;
+  outline-offset: 4px;
+}
+#scan input {
+  color: white;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 12px;
+  flex: 1;
+  font: inherit;
+  outline: none;
+}
+#scan button,
+#report button {
+  border: 0;
+  background: #a1fbd2;
+  color: #062217;
+  font: 700 14px var(--mono);
+  padding: 14px 20px;
+  cursor: pointer;
+}
+#scan button:hover,
+#report button:hover {
+  background: white;
+}
+#scan button:disabled {
+  opacity: 0.62;
+}
+#example {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #a1fbd2;
+  text-decoration: underline;
+}
+#status,
+#report,
+.scope {
+  max-width: 700px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.scope {
+  margin-top: 12px;
+  color: #c5cdc9;
+}
+#status:not(:empty) {
+  margin-top: 26px;
+  color: #a1fbd2;
+  font-weight: bold;
+}
+#report li {
+  padding: 14px 0;
+  border-bottom: 1px solid #39453f;
+}
+#report ol {
+  list-style: none;
+  margin-bottom: 18px;
+  max-height: 370px;
+  overflow: auto;
+}
+#report strong,
+#report > a {
+  margin-left: 14px;
+}
+#report li div,
+#report p {
+  color: #c5cdc9;
+}
+#report p {
+  margin-top: 12px;
+}
+.hero {
+  min-height: auto;
+  padding: 112px 0 60px;
+}
+.hero h1 {
+  min-height: 0;
+  font-size: clamp(32px, 6.3vw, 72px);
+}
+.hero .boot {
+  margin-bottom: 20px;
+  color: #a1fbd2;
+  letter-spacing: 0.08em;
+}
+.hero .sub {
+  margin-top: 18px;
+}
+.hero .installrow {
+  margin-top: 22px;
+}
+#guides {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  font-size: 14px;
+}
+@media (max-width: 580px) {
+  #scan {
+    flex-direction: column;
+  }
+  #scan input {
+    font-size: 16px;
+  }
+  #report strong {
+    display: block;
+    margin: 4px 0;
+  }
+  .hero {
+    padding-top: 88px;
+  }
+  .hero .install span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .hero .install {
+    height: auto;
+  }
+}

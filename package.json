@@ -4,7 +4,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "Documentation drift detector — finds places where your README no longer matches your code.",
+  "description": "Check Markdown links, stale CLI flags, imports, code examples and version pins against your repository.",
   "type": "module",
   "bin": {
     "devdoctor": "bin/devdoctor.js"
@@ -20,7 +20,7 @@
     "type": "git",
     "url": "git+https://github.com/funtechnologywith-source/devdoctor.git"
   },
-  "homepage": "https://github.com/funtechnologywith-source/devdoctor#readme",
+  "homepage": "https://devdoctor.netlify.app/",
   "bugs": {
     "url": "https://github.com/funtechnologywith-source/devdoctor/issues"
   },
@@ -30,7 +30,11 @@
     "lint",
     "docs",
     "drift",
-    "ci"
+    "ci",
+    "markdown",
+    "link-checker",
+    "github-actions",
+    "documentation-testing"
   ],
   "license": "MIT",
   "dependencies": {
@@ -40,5 +44,20 @@
     "remark-gfm": "^4.0.0",
     "remark-parse": "^11.0.0",
     "unified": "^11.0.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:site": "node scripts/build.js --site",
+    "test": "node --test test/*.test.js",
+    "vsix": "npm run build && cd extension && vsce package --no-dependencies"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.19"
+    }
   }
 }

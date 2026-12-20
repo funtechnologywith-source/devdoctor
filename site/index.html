@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>devdoctor — documentation drift detector</title>
-<meta name="description" content="devdoctor reads your markdown, reads your code, and reports every place they disagree. One command, no config, nothing executed.">
+<title>DevDoctor | Free GitHub README checker and documentation linter</title>
+<meta name="description" content="Check a public GitHub README for broken heading links, missing files and invalid JavaScript or TypeScript examples. Share a report pinned to a commit.">
+<link rel="canonical" href="https://devdoctor.netlify.app/">
+<script defer src="/assets/scanner.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20fill='%23fff'/%3E%3Ctext%20x='32'%20y='47'%20font-family='Consolas,Menlo,monospace'%20font-size='46'%20font-weight='700'%20fill='%23000'%20text-anchor='middle'%3E%23%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -482,6 +484,7 @@
     html { scroll-behavior: auto; }
   }
 </style>
+<link rel="stylesheet" href="/scan.css">
 </head>
 <body>
 
@@ -490,7 +493,7 @@
 <nav>
   <a class="wordmark" href="#">devdoctor<span class="v">v0.1.1</span></a>
   <div class="navlinks">
-    <a class="sec" href="#proof">proof</a>
+    <a class="sec" href="#scan">scan</a>
     <a class="sec" href="#why">why</a>
     <a class="sec" href="#detectors">detectors</a>
     <a class="sec" href="#usage">usage</a>
@@ -508,12 +511,18 @@
   <div class="col">
 
     <header class="hero">
-      <p class="boot">documentation drift detector · no network · nothing executed</p>
-      <h1 id="headline" aria-label="Your README was true once."><span id="hl"></span><span class="caret"></span></h1>
-      <p class="sub">Docs don't break loudly — they <b>drift</b>. A renamed flag, a moved file,
-        an example that imports a function you deleted last quarter. devdoctor reads your
-        markdown, reads your code, and reports every place they disagree.</p>
-
+      <p class="boot">devdoctor / public README checker</p>
+      <h1>Does your README<br>still work?</h1>
+      <p class="sub">Find missing files, broken heading links and syntax errors in JavaScript or TypeScript examples. Jump straight to each line on GitHub.</p>
+      <form id="scan">
+        <input aria-label="Public GitHub URL or owner/repo" id="repo" placeholder="github.com/owner/repo" required maxlength="175" autocapitalize="off" spellcheck="false">
+        <button type="submit">Check README &rarr;</button>
+      </form>
+      <p class="scope"><button type="button" id="example">Try motdotla/dotenv</button> &middot; Public Markdown up to 300 KB. Your browser reads GitHub directly.</p>
+      <noscript>Enable JavaScript for the scanner or use the local CLI below.</noscript>
+      <div id="status" role="status"></div>
+      <div id="report"></div>
+      <p class="sub">Check the whole project locally, including imports, package versions and CLI flags.</p>
       <div class="installrow">
         <div class="install">
           <span class="p">$</span>
@@ -523,40 +532,12 @@
         <a class="ghlink" href="https://github.com/funtechnologywith-source/devdoctor">github ↗</a>
       </div>
 
-      <p class="scrollhint">▼ the rest of this page is a terminal session</p>
+      <div id="guides"><a href="/study/">100 READMEs checked</a><a href="/guides/">Practical guides</a><a href="#ci">Run on pull requests</a></div>
     </header>
-
-    <!-- 1 · the receipt -->
     <section id="proof">
-      <p class="prompt"><span class="p">$</span>devdoctor check-docs ../dotenv <span class="cmt"># 120M downloads a week</span></p>
+      <p class="prompt">devdoctor / field notes</p>
       <hr>
-
-      <div class="term">
-        <div class="term-bar"><span>check-docs · ../dotenv</span><span>real output</span></div>
-        <div class="term-body" id="replay">
-          <div class="line t-dim">  devdoctor · check-docs ../dotenv</div>
-          <div class="line"> </div>
-          <div class="line t-ink">  Broken internal links (2)</div>
-          <div class="line t-dim">  ─────────────────────────────────────────────</div>
-          <div class="line">   <span class="chip b">BROKEN</span>  <span class="t-loc">README.md:67</span></div>
-          <div class="line t-dim">            anchor "#how-do-i-use-dotenv-with-import"</div>
-          <div class="line t-dim">            doesn't match any heading in this file</div>
-          <div class="line">   <span class="chip b">BROKEN</span>  <span class="t-loc">README-es.md:65</span></div>
-          <div class="line t-dim">            anchor "#como-uso-dotenv-con-import" — the same</div>
-          <div class="line t-dim">            link, in the Spanish translation</div>
-          <div class="line"> </div>
-          <div class="line t-dim">  ─────────────────────────────────────────────</div>
-          <div class="line"><span class="t-ink">  2 issues (2 broken)</span><span class="t-dim"> · 6 markdown files · 0.5s</span></div>
-          <div class="line"> </div>
-          <div class="line"><span class="t-dim">$ </span><span class="term-caret"></span></div>
-        </div>
-      </div>
-
-      <p class="receipt out">That's dotenv — 120 million downloads a week. The "Import with
-        ES6" link near the top of its README points at a FAQ heading that no longer exists.
-        <a href="https://github.com/motdotla/dotenv#readme">Open the README</a> and click it
-        yourself; that's the whole verification. devdoctor found it — and its Spanish twin —
-        in half a second.</p>
+      <p class="receipt out">A link in dotenv's installation instructions pointed to a missing heading. <a href="https://github.com/motdotla/dotenv/blob/4c5450405612e4368e0d46d44da01942cf22a707/README.md#L74">Inspect line 74</a> or <a href="/?repo=motdotla%2Fdotenv&amp;ref=4c5450405612e4368e0d46d44da01942cf22a707">replay the scan</a>.</p>
     </section>
 
     <!-- 2 · why -->
@@ -683,7 +664,7 @@ Exit codes
 
       <div class="out">
         <p>Exit code <span class="k">0</span> when docs are clean, <span class="k">1</span> when
-          they've drifted. Paste this once and your README stays true from now on.</p>
+          they've drifted. Run the check before merging documentation changes.</p>
       </div>
 
       <pre class="snippet">name: <span class="v">docs</span>
@@ -695,13 +676,14 @@ jobs:
     steps:
       - uses: <span class="v">actions/checkout@v4</span>
       - uses: <span class="v">actions/setup-node@v4</span>
-        with: { node-version: <span class="v">20</span> }
+        with: { node-version: <span class="v">22</span> }
       - run: <span class="v">npx @sajurjyabora/devdoctor check-docs</span></pre>
 
+      <p class="out"><a href="https://github.com/funtechnologywith-source/devdoctor#integrations">Get the Action, workflow badge, pre-commit hook and VS Code extension</a></p>
       <div class="vitals">
-        <span>no network calls</span>
+        <span>local analysis</span>
         <span>nothing in your repo is executed</span>
-        <span>typical repo scans in under 5 seconds</span>
+        <span>up to 200 Markdown files</span>
       </div>
     </section>
 
@@ -712,14 +694,13 @@ jobs:
       <div class="fgrid">
         <div class="fbrand">
           <div class="fmark">devdoctor<span class="v">v0.1.1</span></div>
-          <p>Reads your markdown, reads your code, and reports every place
-            they disagree. No network, no config, nothing executed.</p>
+          <p>The CLI checks local files offline. The browser checker requests public files from GitHub.</p>
         </div>
         <div class="fcol">
           <h3>Project</h3>
           <a href="https://github.com/funtechnologywith-source/devdoctor">github</a>
           <a href="https://www.npmjs.com/package/@sajurjyabora/devdoctor">npm</a>
-          <a href="https://github.com/motdotla/dotenv#readme">the dotenv find</a>
+          <a href="/study/">README study</a><a href="/guides/">guides</a>
         </div>
         <div class="fcol">
           <h3>Elsewhere</h3>
@@ -739,76 +720,6 @@ jobs:
 <script>
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- headline: type on, then drift ---------- */
-  const TEXT = 'Your README was true once.';
-  const hl = document.getElementById('hl');
-  const WRONG = '#?%~/@!]}=<>';
-  // every cycle drifts different characters, different glyphs, different rhythm
-  function randomDrifts() {
-    const spots = [...TEXT].map((ch, i) => (/[A-Za-z]/.test(ch) ? i : -1)).filter((i) => i >= 0);
-    const n = 2 + ((Math.random() * 4) | 0);
-    const picked = [];
-    while (picked.length < n && spots.length) {
-      const at = (Math.random() * spots.length) | 0;
-      picked.push([spots.splice(at, 1)[0], WRONG[(Math.random() * WRONG.length) | 0]]);
-    }
-    return picked.sort((a, b) => a[0] - b[0]);
-  }
-
-  const renderPlain = (n) => { hl.textContent = TEXT.slice(0, n); };
-
-  function renderWithDrift(map) {
-    hl.textContent = '';
-    for (let i = 0; i < TEXT.length; i++) {
-      if (map.has(i)) {
-        const s = document.createElement('span');
-        s.className = 'drifted';
-        s.textContent = map.get(i);
-        hl.appendChild(s);
-      } else {
-        hl.appendChild(document.createTextNode(TEXT[i]));
-      }
-    }
-  }
-
-  if (reduced) {
-    renderPlain(TEXT.length);
-  } else {
-    let i = 0;
-    const type = setInterval(() => {
-      renderPlain(++i);
-      if (i >= TEXT.length) {
-        clearInterval(type);
-        setTimeout(driftCycle, 900);
-      }
-    }, 44);
-
-    function driftCycle() {
-      const drifts = randomDrifts();
-      const map = new Map();
-      let d = 0;
-      const decay = setInterval(() => {
-        const [idx, glyph] = drifts[d++];
-        map.set(idx, glyph);
-        renderWithDrift(map);
-        if (d >= drifts.length) {
-          clearInterval(decay);
-          setTimeout(() => {
-            let r = 0;
-            const repair = setInterval(() => {
-              map.delete(drifts[r++][0]);
-              renderWithDrift(map);
-              if (r >= drifts.length) {
-                clearInterval(repair);
-                setTimeout(driftCycle, 1100 + Math.random() * 2200);
-              }
-            }, 120 + Math.random() * 140);
-          }, 800 + Math.random() * 1100);
-        }
-      }, 220 + Math.random() * 320);
-    }
-  }
 
   /* ---------- glyph contour field ----------
      Rows of characters flow across the black like contour lines. They
@@ -956,28 +867,6 @@ jobs:
     });
     // safety: everything visible after 3s no matter what
     setTimeout(() => document.querySelectorAll('.reveal').forEach((s) => s.classList.add('in')), 3000);
-  }
-
-  /* ---------- terminal replay on scroll ---------- */
-  const replay = document.getElementById('replay');
-  if (replay && !reduced) {
-    const lines = [...replay.querySelectorAll('.line')];
-    lines.forEach((l) => { l.style.visibility = 'hidden'; });
-    let played = false;
-    const play = (stagger) => {
-      if (played) return;
-      played = true;
-      lines.forEach((l, i) => {
-        setTimeout(() => { l.style.visibility = 'visible'; }, stagger ? 120 + i * 160 : 0);
-      });
-    };
-    new IntersectionObserver((entries, obs) => {
-      if (!entries[0].isIntersecting) return;
-      obs.disconnect();
-      play(true);
-    }, { threshold: 0.4 }).observe(replay);
-    // if the observer never fires, the output must still exist
-    setTimeout(() => play(false), 2500 + (scrollY < innerHeight ? 4000 : 0));
   }
 
   /* ---------- copy button ---------- */

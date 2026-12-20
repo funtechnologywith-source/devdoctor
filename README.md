@@ -1,40 +1,14 @@
 # devdoctor 🩺
 
-**[devdoctor.netlify.app](https://devdoctor.netlify.app)** · **Documentation drift detector.** Your README was true once. devdoctor finds
-the places where it stopped being true — broken links, commands that no longer
-exist, examples that import functions you deleted last quarter.
+[![Documentation checks](https://github.com/funtechnologywith-source/devdoctor/actions/workflows/devdoctor.yml/badge.svg)](https://github.com/funtechnologywith-source/devdoctor/actions/workflows/devdoctor.yml)
 
-## It finds real bugs
+[Check a public GitHub README](https://devdoctor.netlify.app/) or run the CLI against a local repository. DevDoctor finds moved files, stale commands, broken examples and imports that no longer exist.
 
-This is devdoctor running against [dotenv](https://github.com/motdotla/dotenv)
-— the package with **120 million weekly downloads** that half the JavaScript
-world loads its secrets with:
+## Try a real example
 
-```
-$ devdoctor check-docs ../dotenv
+In [dotenv's README at line 74](https://github.com/motdotla/dotenv/blob/4c5450405612e4368e0d46d44da01942cf22a707/README.md#L74), an ES6 setup link points to a missing heading. [Replay the check](https://devdoctor.netlify.app/?repo=motdotla%2Fdotenv&ref=4c5450405612e4368e0d46d44da01942cf22a707) or [read the study of 100 READMEs](https://devdoctor.netlify.app/study/).
 
-  devdoctor · check-docs ../dotenv
-
-  🔗 Broken internal links (2)
-  ──────────────────────────────────────────────────────────
-   BROKEN  README.md:67
-           anchor "#how-do-i-use-dotenv-with-import"
-           doesn't match any heading in this file
-   BROKEN  README-es.md:65
-           anchor "#como-uso-dotenv-con-import"
-           doesn't match any heading in this file
-
-  ────────────────────────────────────────────────────────────
-  2 issues (2 broken) · 6 markdown files · 525ms
-```
-
-Verify it yourself in ten seconds: open [dotenv's README](https://github.com/motdotla/dotenv#readme),
-find `Import with ES6` near the top, click it. Nothing happens — the FAQ
-heading it points to no longer exists in the file. Same story in the Spanish
-translation, and devdoctor found both in half a second.
-
-Zero config. No network. Nothing in the scanned repo is ever executed —
-code blocks are parsed, never run.
+The website reads a public Markdown README (up to 300 KB) and file listing from GitHub in your browser. It checks same-page anchors, relative paths when the tree is complete, and JS/TS syntax. Shared links pin the source commit and rerun the checks. GitHub rate limits apply. Use the CLI for private code or project-wide analysis.
 
 ## Quick start
 
@@ -53,28 +27,57 @@ devdoctor check-docs
 
 Exit code `0` when docs are clean, `1` when drift is found.
 
-## Use it in CI
+## Integrations
 
-Drop this in `.github/workflows/devdoctor.yml` and drifted docs fail the build:
+### Pull requests and badge
+
+Save this as .github/workflows/devdoctor.yml. The composite Action uses npm ci with its own lockfile and emits up to 50 inline annotations. Pin both actions to reviewed commit SHAs for production.
 
 ```yaml
 name: docs
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  check-docs:
+  docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npx @sajurjyabora/devdoctor check-docs
+          node-version: 22
+      - uses: funtechnologywith-source/devdoctor@main
+        with:
+          path: .
 ```
+
+Replace OWNER and REPO to display the workflow status in your README.
+
+```markdown
+[![Docs](https://github.com/OWNER/REPO/actions/workflows/devdoctor.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/devdoctor.yml)
+```
+
+### Pre-commit
+
+Add this entry to .pre-commit-config.yaml, replacing COMMIT_SHA with a reviewed revision containing the hook. Run `pre-commit install`. The hook checks the project, including changes that affect documentation indirectly.
+
+```yaml
+repos:
+  - repo: https://github.com/funtechnologywith-source/devdoctor
+    rev: COMMIT_SHA
+    hooks:
+      - id: devdoctor
+```
+
+### VS Code
+
+Run `npm ci` and `npm run vsix` with Node 22 or newer at this repository's root. Install the resulting package from the extension directory using **Extensions ? Install from VSIX**. Open a Markdown file for live heading and JS/TS diagnostics.
+
+### Contributing
+
+Run `npm test` and `npm run build` before opening a PR. Serve the built site directory at the web root. See [research notes](research/README.md) for replication instructions.
 
 ## What it catches
 

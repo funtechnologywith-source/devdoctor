@@ -1,6 +1,7 @@
+import { matchAnchor, nearestAnchor } from '../anchors.js';
 import fs from 'node:fs';
+import { parseDoc } from '../markdown.js';
 import path from 'node:path';
-import GithubSlugger from 'github-slugger';
 
 /**
  * Detector: broken internal links.
@@ -12,6 +13,7 @@ export function detectBrokenLinks({ root, docs }) {
   // anchors per doc file (absolute path -> Set of slugs), for cross-file #links
   const anchorsByFile = new Map(docs.map((d) => [path.resolve(d.file), d.anchors]));
 
+  const paths = new Map(docs.map((d) => [path.resolve(d.file).toLowerCase(), d.file]));
   for (const doc of docs) {
     const docDir = path.dirname(doc.file);
     for (const link of doc.links) {
@@ -37,25 +39,43 @@ export function detectBrokenLinks({ root, docs }) {
         continue;
       }
 
-      let target = decodeURIComponentSafe(rawPath);
+      let target = decodeURIComponentSafe(rawPath.split('?')[0]);
       // leading "/" means repo-root-relative in most renderers
-      target = target.startsWith('/')
-        ? path.join(root, target)
-        : path.resolve(docDir, target);
+      target = target.startsWith('/') ? path.join(root, target) : path.resolve(docDir, target);
 
-      if (!fs.existsSync(target)) {
+      const relative = path.relative(root, target);
+      if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative))
+        continue;
+      const actual = paths.get(target.toLowerCase());
+      if (!fs.existsSync(target) || (actual && actual !== target && !anchorsByFile.has(target))) {
         findings.push({
           detector: 'links',
           severity: 'broken',
           file: doc.file,
           line: link.line,
+          hint: actual
+            ? 'Check path capitalization against ' +
+              path.relative(docDir, actual).split(path.sep).join('/')
+            : 'Check whether the target moved or is generated during the docs build.',
           message: `${link.image ? 'image' : 'link'} target "${rawPath}" doesn't exist`,
         });
         continue;
       }
 
       if (rawAnchor) {
-        const targetAnchors = getAnchors(anchorsByFile, target);
+        if (!anchorsByFile.has(target) && /\.(md|markdown)$/i.test(target)) {
+          try {
+            const real = fs.realpathSync(target);
+            const rel = path.relative(fs.realpathSync(root), real);
+            if (rel.startsWith('..' + path.sep) || path.isAbsolute(rel)) continue;
+            const info = fs.statSync(real);
+            if (info.isFile() && info.size <= 300 * 1024)
+              anchorsByFile.set(target, parseDoc(real).anchors);
+          } catch {
+            /* unreadable targets cannot be verified */
+          }
+        }
+        const targetAnchors = anchorsByFile.get(target);
         if (targetAnchors && !matchAnchor(targetAnchors, rawAnchor)) {
           findings.push({
             detector: 'links',
@@ -84,64 +104,4 @@ function decodeURIComponentSafe(s) {
   } catch {
     return s;
   }
-}
-
-function getAnchors(anchorsByFile, target) {
-  const resolved = path.resolve(target);
-  if (anchorsByFile.has(resolved)) return anchorsByFile.get(resolved);
-  // linked markdown file that wasn't in our scan set: parse anchors on demand
-  if (/\.(md|markdown)$/i.test(resolved) && fs.existsSync(resolved)) {
-    try {
-      const slugger = new GithubSlugger();
-      const text = fs.readFileSync(resolved, 'utf8');
-      const set = new Set();
-      for (const m of text.matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)) {
-        set.add(slugger.slug(m[1].replace(/[*_`[\]]/g, '')));
-      }
-      for (const m of text.matchAll(/(?:name|id)\s*=\s*["']([^"']+)["']/g)) set.add(m[1]);
-      anchorsByFile.set(resolved, set);
-      return set;
-    } catch {
-      return null;
-    }
-  }
-  return null; // non-markdown target: can't verify anchors, stay quiet
-}
-
-function matchAnchor(anchors, anchor) {
-  const a = anchor.toLowerCase();
-  if (anchors.has(anchor) || anchors.has(a)) return true;
-  // tolerate "-1"-style dedupe suffixes users hand-wrote and stray trailing dashes
-  return anchors.has(a.replace(/-+$/, ''));
-}
-
-function nearestAnchor(anchors, anchor) {
-  if (!anchors || anchors.size === 0) return null;
-  const a = anchor.toLowerCase();
-  let best = null;
-  let bestScore = 0;
-  for (const candidate of anchors) {
-    const score = similarity(a, candidate);
-    if (score > bestScore) {
-      bestScore = score;
-      best = candidate;
-    }
-  }
-  return bestScore >= 0.6 ? `did you mean "#${best}"?` : null;
-}
-
-/** cheap trigram-ish similarity, good enough for a hint */
-function similarity(a, b) {
-  if (a === b) return 1;
-  const grams = (s) => {
-    const g = new Set();
-    for (let i = 0; i < s.length - 1; i++) g.add(s.slice(i, i + 2));
-    return g;
-  };
-  const ga = grams(a);
-  const gb = grams(b);
-  if (ga.size === 0 || gb.size === 0) return 0;
-  let hit = 0;
-  for (const g of ga) if (gb.has(g)) hit++;
-  return (2 * hit) / (ga.size + gb.size);
 }
